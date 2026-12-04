@@ -1,3 +1,7 @@
+<!-- kg-portfolio-cover-v2 -->
+<p align="center"><a href="https://kgasil.github.io/portfolio/cases.html#enrichment"><img src="assets/portfolio-cover-v2.svg" width="900" alt="Governança cadastral — Master data governance"></a></p>
+<p align="center"><a href="https://kgasil.github.io/portfolio/cases.html#enrichment">Estudo de caso / Case study</a> · <a href="https://kgasil.github.io/portfolio/lab.html#quality">Demo ilustrativa / Illustrative demo</a> · <a href="https://github.com/Kgasil">Perfil / Profile</a></p>
+
 # Automação de Enriquecimento e Higienização de Base Cadastral (Google Apps Script)
 
 <!-- kg-personal-portfolio-v1 -->
