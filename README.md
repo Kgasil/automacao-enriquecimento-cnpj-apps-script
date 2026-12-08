@@ -84,7 +84,7 @@ Create a tab named `Base_CNPJs` with the following headers in row 1:
 
 ## Setup and limitations
 
-Create the specified sheet, format column A as plain text to preserve leading zeros, paste `Codigo.gs` into Extensions → Apps Script, and run `enriquecerBaseCNPJs` on a test copy. Validation checks numeric length, not check digits. Column G contains the CNAE description. Respect API quotas; do not publish client data.
+Create the specified sheet, format column A as plain text to preserve leading zeros, paste `Codigo.gs` into Extensions → Apps Script, and run `enriquecerBaseCNPJs` on a test copy. Validation checks the legacy numeric format and both check digits; alphanumeric identifiers are not supported. Column G contains the CNAE description. Respect API quotas; do not publish client data.
 
 
 ## Testes locais / Offline tests
