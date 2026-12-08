@@ -23,7 +23,7 @@ Em rotinas operacionais e de qualificação de bases corporativas, o preenchimen
 ## 🚀 Solução Implementada
 
 O script em `Codigo.gs` automatiza o processamento em lote de CNPJs dentro do Google Sheets:
-* **Normalização de entrada:** Remove máscaras e valida o formato de 14 dígitos do CNPJ.
+* **Normalização de entrada:** Aceita formato numérico de 14 dígitos com ou sem máscara padrão e valida ambos os dígitos verificadores.
 * **Consulta com redundância (Fallback):** Busca os dados primariamente na **BrasilAPI** e, em caso de instabilidade ou indisponibilidade, realiza consulta secundária na **Minha Receita**.
 * **Padronização e auditoria:** Preenche razão social, nome fantasia, situação cadastral, localização e CNAE principal, registrando status e carimbo de data/hora.
 * **Controle de ritmo:** Aplica pausa configurável entre requisições (`Utilities.sleep`) para reduzir falhas por limite de taxa.
@@ -45,7 +45,7 @@ Crie uma aba chamada `Base_CNPJs` com os seguintes cabeçalhos na linha 1:
 
 ## Execução e limites
 
-Crie a aba indicada acima, configure a coluna A como texto simples (para manter zeros à esquerda) e cole `Codigo.gs` em Extensões → Apps Script. Execute `enriquecerBaseCNPJs` em uma cópia de teste e autorize o acesso à planilha e às APIs. A validação é de formato numérico com 14 dígitos, não de dígitos verificadores. A coluna G contém a descrição do CNAE. Respeite quotas e limites dos provedores; não publique dados de clientes.
+Crie a aba indicada acima, configure a coluna A como texto simples (para manter zeros à esquerda) e cole `Codigo.gs` em Extensões → Apps Script. Execute `enriquecerBaseCNPJs` em uma cópia de teste e autorize o acesso à planilha e às APIs. Validação dos dois dígitos verificadores do CNPJ numérico legado; identificadores alfanuméricos são explicitamente rejeitados, não convertidos silenciosamente. Não verifica existência ou situação cadastral sem consulta. A coluna G contém a descrição do CNAE. Respeite quotas e limites dos provedores; não publique dados de clientes.
 
 ---
 
@@ -63,7 +63,7 @@ In operational routines and corporate lead/account qualification, manually filli
 
 The `Codigo.gs` script automates batch CNPJ processing inside **Google Sheets**:
 
-* **Input Normalization:** Strips formatting masks and validates the 14-digit CNPJ structure.
+* **Input Normalization:** Strips formatting masks and validates the legacy numeric CNPJ structure and both check digits.
 * **Fallback Redundancy:** Queries **BrasilAPI** first and falls back to **Minha Receita** if the primary API is unstable or unavailable.
 * **Standardization & Auditing:** Populates legal name, trade name, registration status, city, state, and main CNAE code, recording sync status and timestamp.
 * **Rate-Limit Control:** Uses a configurable delay between requests (`Utilities.sleep`) to reduce rate-limit failures.
@@ -85,3 +85,8 @@ Create a tab named `Base_CNPJs` with the following headers in row 1:
 ## Setup and limitations
 
 Create the specified sheet, format column A as plain text to preserve leading zeros, paste `Codigo.gs` into Extensions → Apps Script, and run `enriquecerBaseCNPJs` on a test copy. Validation checks numeric length, not check digits. Column G contains the CNAE description. Respect API quotas; do not publish client data.
+
+
+## Testes locais / Offline tests
+
+`node --test test_cnpj.cjs` — 11 casos de formato e dígitos verificadores; lógica executada em V8 com 11/11 resultados esperados, sem consultas externas. Apps Script, cotas e compatibilidade das APIs não foram revalidados. / Legacy numeric identifiers only; alphanumeric CNPJ and live provider integration are outside the validated scope.
