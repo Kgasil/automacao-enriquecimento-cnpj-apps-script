@@ -38,8 +38,8 @@ function enriquecerBaseCNPJs() {
     const cnpjBruto = String(dados[i][CONFIG.COLUNA_CNPJ - 1] || '');
     const cnpjLimpo = normalizarCNPJ(cnpjBruto);
 
-    if (!cnpjLimpo || cnpjLimpo.length !== 14) {
-      sheet.getRange(linhaAtual, CONFIG.COLUNA_STATUS_SYNC).setValue('CNPJ inválido');
+    if (!validarCNPJNumerico(cnpjLimpo)) {
+      sheet.getRange(linhaAtual, CONFIG.COLUNA_STATUS_SYNC).setValue('CNPJ numérico inválido ou formato não suportado');
       continue;
     }
 
@@ -68,7 +68,26 @@ function enriquecerBaseCNPJs() {
 }
 
 function normalizarCNPJ(valor) {
-  return valor.replace(/\D/g, '');
+  const texto = String(valor == null ? '' : valor).trim();
+  if (/^\d{14}$/.test(texto)) return texto;
+  if (/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(texto)) {
+    return texto.replace(/[.\/-]/g, '');
+  }
+  return '';
+}
+
+// Escopo: CNPJ numérico legado; não aceita identificadores alfanuméricos.
+function validarCNPJNumerico(cnpj) {
+  if (!/^\d{14}$/.test(cnpj) || /^(\d)\1{13}$/.test(cnpj)) return false;
+  const digito = (base, pesos) => {
+    const soma = pesos.reduce((acc, peso, i) => acc + Number(base[i]) * peso, 0);
+    const resto = soma % 11;
+    return resto < 2 ? 0 : 11 - resto;
+  };
+  const base = cnpj.slice(0, 12);
+  const d1 = digito(base, [5,4,3,2,9,8,7,6,5,4,3,2]);
+  const d2 = digito(base + d1, [6,5,4,3,2,9,8,7,6,5,4,3,2]);
+  return cnpj === base + d1 + d2;
 }
 
 function consultarDadosCNPJ(cnpj) {
